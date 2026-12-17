@@ -1,0 +1,29 @@
+[package]
+name = "ratchet"
+version = "0.1.0"
+edition = "2024"
+description = "Local dependency updater for Maven and Gradle projects (cargo upgrade, for the JVM)"
+license = "MIT"
+publish = false
+autotests = false
+
+[dependencies]
+quench-args = { registry = "ennor", version = "0.1.5" }
+quench-client = { registry = "ennor", version = "0.2.20", features = ["blocking"] }
+quench-regex = { registry = "ennor", version = "0.1.5" }
+quench-serde = { registry = "ennor", version = "0.1.10" }
+
+[dev-dependencies]
+quench-test = { registry = "ennor", version = "0.1.6" }
+tokio = { version = "1.54", features = ["full"] }
+
+[[test]]
+name = "ratchet"
+path = "tests/ratchet.rs"
+harness = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+# Standalone: not a member of any workspace above this directory.
+[workspace]
